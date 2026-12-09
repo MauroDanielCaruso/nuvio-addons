@@ -5,7 +5,7 @@ archivos estáticos en GitHub Pages. No hace falta ningún servidor prendido.
 
 | Addon | Qué hace | URL para instalar |
 |---|---|---|
-| `iptv-ar` | TV en vivo desde [mi lista M3U](https://github.com/MauroDanielCaruso/iptv) | `https://<usuario>.github.io/nuvio-addons/iptv-ar/manifest.json` |
+| `iptv-ar` | TV en vivo desde [mi lista M3U](https://github.com/MauroDanielCaruso/iptv) | `https://maurodanielcaruso.github.io/nuvio-addons/iptv-ar/manifest.json` |
 
 En Nuvio: agregar la URL del `manifest.json` en la sección de addons.
 
