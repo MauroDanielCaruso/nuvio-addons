@@ -1,0 +1,11 @@
+{
+  "name": "nuvio-addons",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Addons estáticos para Nuvio/Stremio publicados en GitHub Pages",
+  "scripts": {
+    "build": "node scripts/build.js",
+    "serve": "node scripts/build.js --base-url http://localhost:8080 && python3 -m http.server 8080 -d dist"
+  },
+  "engines": { "node": ">=18" }
+}
