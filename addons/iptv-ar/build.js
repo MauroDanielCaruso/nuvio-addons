@@ -8,6 +8,7 @@
 //   stream/channel/<id>.json
 //   tiles/<id>.png   (tarjeta 16:9 con el logo chico y centrado)
 
+const crypto = require('crypto');
 const { parseM3U, buildChannels } = require('./m3u');
 const { renderTiles } = require('./tiles');
 const config = require('./config.json');
@@ -71,9 +72,12 @@ async function build({ write, baseUrl }) {
     .sort((a, b) => (a === config.fallbackGroup) - (b === config.fallbackGroup) || a.localeCompare(b));
   const cat = `catalog/channel/${config.catalogId}`;
 
-  const v = Date.now().toString(36); // cambia en cada build: Nuvio no se queda con imágenes viejas
-  for (const ch of channels) ch.tile = `${baseUrl}/tiles/${ch.id}.png?v=${v}`;
-  await renderTiles(channels, (ch, png) => write(`tiles/${ch.id}.png`, png));
+  // ?v= es un hash de la imagen: cambia solo si cambia el logo, así Nuvio no la vuelve a bajar en cada build.
+  await renderTiles(channels, (ch, png) => {
+    write(`tiles/${ch.id}.png`, png);
+    const v = crypto.createHash('sha1').update(png).digest('hex').slice(0, 10);
+    ch.tile = `${baseUrl}/tiles/${ch.id}.png?v=${v}`;
+  });
 
   write('manifest.json', manifest(genres));
   write(`${cat}.json`, { metas: channels.map(preview) });
