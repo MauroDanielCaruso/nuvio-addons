@@ -29,10 +29,10 @@ async function main() {
     const write = (rel, data) => {
       const file = path.join(outDir, rel);
       fs.mkdirSync(path.dirname(file), { recursive: true });
-      fs.writeFileSync(file, JSON.stringify(data));
+      fs.writeFileSync(file, Buffer.isBuffer(data) ? data : JSON.stringify(data));
       files++;
     };
-    const info = await require(entry).build({ write });
+    const info = await require(entry).build({ write, baseUrl: `${BASE_URL}/${name}` });
     console.log(`[${name}] ${info.summary} (${files} archivos)`);
     built.push({ dir: name, ...info });
   }

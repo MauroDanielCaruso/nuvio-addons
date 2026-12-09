@@ -1,6 +1,6 @@
 {
   "id": "org.maurocaruso.iptv-ar",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "name": "TV en vivo AR",
   "description": "Canales en vivo desde mi lista M3U.",
   "m3uUrl": "https://raw.githubusercontent.com/MauroDanielCaruso/iptv/main/lista.m3u",

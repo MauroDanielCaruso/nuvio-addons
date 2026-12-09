@@ -7,5 +7,10 @@
     "build": "node scripts/build.js",
     "serve": "node scripts/build.js --base-url http://localhost:8080 && python3 -m http.server 8080 -d dist"
   },
-  "engines": { "node": ">=18" }
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "sharp": "^0.34.5"
+  }
 }
