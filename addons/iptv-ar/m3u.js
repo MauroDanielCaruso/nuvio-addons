@@ -69,7 +69,7 @@ function buildChannels(entries, { idPrefix, fallbackGroup }) {
     if (!key) continue;
     let ch = byKey.get(key);
     if (!ch) {
-      ch = { id: idPrefix + key, name: display, logo: null, groups: [], sources: [] };
+      ch = { id: idPrefix + key, name: display, tvgId: tvgId || null, logo: null, groups: [], sources: [] };
       byKey.set(key, ch);
     }
     if (!ch.logo && e.attrs['tvg-logo']) ch.logo = e.attrs['tvg-logo'];
